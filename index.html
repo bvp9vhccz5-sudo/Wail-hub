@@ -91,6 +91,68 @@
       transition:.2s;
     }
     .toast.show{opacity:1}
+    .player-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 18px;
+  padding: 16px;
+  margin: 18px 0;
+  color: #fff;
+}
+.pc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.pc-title {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.7;
+  font-weight: 600;
+}
+.pc-badge {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+.pc-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.pc-stat {
+  background: rgba(0,0,0,0.3);
+  border-radius: 12px;
+  padding: 10px 6px;
+  text-align: center;
+}
+.pc-stat strong {
+  display: block;
+  font-size: 15px;
+  color: #fff;
+}
+.pc-stat span {
+  font-size: 11px;
+  opacity: 0.65;
+}
+.pc-games {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pc-chip {
+  font-size: 11px;
+  background: rgba(255,255,255,0.08);
+  padding: 5px 10px;
+  border-radius: 8px;
+  opacity: 0.9;
+}
   </style>
 </head>
 <body>
@@ -116,6 +178,33 @@
       <button class="thumb" type="button" data-src="img2.jpeg.jpg"><img src="img2.jpeg.jpg" alt="Photo 2" /></button>
       <button class="thumb" type="button" data-src="img3.jpeg.jpg"><img src="img3.jpeg.jpg" alt="Photo 3" /></button>
     </div>
+    <div class="player-card">
+  <div class="pc-header">
+    <span class="pc-title">Player Card</span>
+    <span class="pc-badge">● Active</span>
+  </div>
+  <div class="pc-stats">
+    <div class="pc-stat">
+      <strong>Wail</strong>
+      <span>IGN</span>
+    </div>
+    <div class="pc-stat">
+      <strong>5</strong>
+      <span>Games</span>
+    </div>
+    <div class="pc-stat">
+      <strong>PC / Mobile</strong>
+      <span>Platform</span>
+    </div>
+  </div>
+  <div class="pc-games">
+    <span class="pc-chip">VALORANT</span>
+    <span class="pc-chip">FORTNITE</span>
+    <span class="pc-chip">MINECRAFT</span>
+    <span class="pc-chip">eFOOTBALL</span>
+    <span class="pc-chip">CS2</span>
+  </div>
+</div>
 
     <h2>CONNECT</h2>
     <div class="list">
