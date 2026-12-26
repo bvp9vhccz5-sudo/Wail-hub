@@ -91,67 +91,74 @@
       transition:.2s;
     }
     .toast.show{opacity:1}
-    .player-card {
-  background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 18px;
-  padding: 16px;
-  margin: 18px 0;
-  color: #fff;
+    .player-card{
+  display:grid;
+  grid-template-columns:135px 1fr;
+  gap:14px;
+  background:linear-gradient(135deg,#0f172a,#1b2348);
+  border:1px solid rgba(125,211,252,.28);
+  border-radius:20px;
+  padding:12px;
+  margin:14px 0 22px;
+  overflow:hidden;
+  box-shadow:0 12px 30px rgba(0,0,0,.45);
 }
-.pc-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
+.pc-photo{
+  width:100%;
+  height:100%;
+  min-height:210px;
+  object-fit:cover;
+  border-radius:14px;
+  display:block;
 }
-.pc-title {
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  opacity: 0.7;
-  font-weight: 600;
+.pc-body{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:9px;
+  padding-right:4px;
 }
-.pc-badge {
-  background: rgba(56, 189, 248, 0.15);
-  color: #38bdf8;
-  font-size: 11px;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-weight: 600;
+.pc-name{
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:.6px;
+  text-transform:uppercase;
+  color:#fff;
+  margin-bottom:2px;
 }
-.pc-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 12px;
+.pc-row{
+  display:grid;
+  grid-template-columns:92px 1fr 30px;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
 }
-.pc-stat {
-  background: rgba(0,0,0,0.3);
-  border-radius: 12px;
-  padding: 10px 6px;
-  text-align: center;
+.pc-label{
+  color:#e2e8f0;
+  font-weight:600;
+  white-space:nowrap;
 }
-.pc-stat strong {
-  display: block;
-  font-size: 15px;
-  color: #fff;
+.pc-bar{
+  height:6px;
+  background:rgba(255,255,255,.14);
+  border-radius:999px;
+  overflow:hidden;
 }
-.pc-stat span {
-  font-size: 11px;
-  opacity: 0.65;
+.pc-bar > i{
+  display:block;
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#ef4444,#6366f1);
 }
-.pc-games {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+.pc-val{
+  text-align:right;
+  font-weight:700;
+  color:#fff;
 }
-.pc-chip {
-  font-size: 11px;
-  background: rgba(255,255,255,0.08);
-  padding: 5px 10px;
-  border-radius: 8px;
-  opacity: 0.9;
+@media (max-width:420px){
+  .player-card{grid-template-columns:115px 1fr;gap:10px}
+  .pc-row{grid-template-columns:78px 1fr 26px;font-size:12px}
+  .pc-name{font-size:18px}
 }
   </style>
 </head>
@@ -178,31 +185,37 @@
       <button class="thumb" type="button" data-src="img2.jpeg.jpg"><img src="img2.jpeg.jpg" alt="Photo 2" /></button>
       <button class="thumb" type="button" data-src="img3.jpeg.jpg"><img src="img3.jpeg.jpg" alt="Photo 3" /></button>
     </div>
-    <div class="player-card">
-  <div class="pc-header">
-    <span class="pc-title">Player Card</span>
-    <span class="pc-badge">● Active</span>
-  </div>
-  <div class="pc-stats">
-    <div class="pc-stat">
-      <strong>Wail</strong>
-      <span>IGN</span>
+    <h2>PLAYER CARD</h2>
+<div class="player-card">
+  <img class="pc-photo" src="img1.jpeg.jpg" alt="WAIL" />
+  <div class="pc-body">
+    <div class="pc-name">WAIL #</div>
+
+    <div class="pc-row">
+      <span class="pc-label">Dribbling</span>
+      <span class="pc-bar"><i style="width:88%"></i></span>
+      <span class="pc-val">88</span>
     </div>
-    <div class="pc-stat">
-      <strong>5</strong>
-      <span>Games</span>
+    <div class="pc-row">
+      <span class="pc-label">Speed</span>
+      <span class="pc-bar"><i style="width:85%"></i></span>
+      <span class="pc-val">85</span>
     </div>
-    <div class="pc-stat">
-      <strong>PC / Mobile</strong>
-      <span>Platform</span>
+    <div class="pc-row">
+      <span class="pc-label">Game sense</span>
+      <span class="pc-bar"><i style="width:90%"></i></span>
+      <span class="pc-val">90</span>
     </div>
-  </div>
-  <div class="pc-games">
-    <span class="pc-chip">VALORANT</span>
-    <span class="pc-chip">FORTNITE</span>
-    <span class="pc-chip">MINECRAFT</span>
-    <span class="pc-chip">eFOOTBALL</span>
-    <span class="pc-chip">CS2</span>
+    <div class="pc-row">
+      <span class="pc-label">Clutch</span>
+      <span class="pc-bar"><i style="width:87%"></i></span>
+      <span class="pc-val">87</span>
+    </div>
+    <div class="pc-row">
+      <span class="pc-label">Style</span>
+      <span class="pc-bar"><i style="width:95%"></i></span>
+      <span class="pc-val">95</span>
+    </div>
   </div>
 </div>
 
