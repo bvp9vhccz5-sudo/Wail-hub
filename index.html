@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>WAIL — Hub</title>
   <style>
     :root{
@@ -19,7 +19,7 @@
     body{
       margin:0;
       font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
-      background:radial-gradient(circle at top,#10203a 0%,var(--bg) 58%);
+      background:radial-gradient(circle at top,#10203a 0%,var(--bg) 55%);
       color:var(--text);
       padding:18px;
     }
@@ -59,62 +59,44 @@
       cursor:pointer;
     }
     .tag.active{background:var(--accent);border-color:var(--accent);color:#06101c;font-weight:700}
-
     .thumbs{
-      display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;
+      margin-top:10px;
+      display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
     }
     .thumb{
       border:1px solid var(--line);border-radius:12px;overflow:hidden;
-      padding:0;background:var(--card);cursor:pointer;opacity:.65;
+      padding:0;background:var(--card);cursor:pointer;opacity:.75;
     }
     .thumb.active{opacity:1;border-color:var(--accent)}
-    .thumb img{width:100%;height:64px;object-fit:cover;display:block}
-
+    .thumb img{width:100%;height:74px;object-fit:cover;display:block}
     h2{font-size:14px;margin:22px 0 10px;color:var(--muted);letter-spacing:1.2px}
     .list{display:flex;flex-direction:column;gap:10px}
     .btn{
       display:flex;align-items:center;justify-content:space-between;
-      text-decoration:none;color:inherit;
-      background:var(--card);border:1px solid var(--line);
-      border-radius:16px;padding:14px 16px;
-      font-family:inherit;font-size:15px;cursor:pointer;
+      padding:14px 16px;border-radius:16px;text-decoration:none;
+      color:var(--text);background:var(--card);border:1px solid var(--line);
+      font-weight:600;
     }
-    .btn.snap{background:var(--snap);color:#0f172a;border-color:transparent;font-weight:700}
-    .btn.discord{border-color:rgba(88,101,242,.55);background:rgba(88,101,242,.16)}
-    .btn small{display:block;opacity:.75;font-weight:400}
-
-    .modal{
-      position:fixed;inset:0;display:none;place-items:center;
-      background:rgba(0,0,0,.8);padding:16px;z-index:50;
+    .btn small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
+    .snap{background:var(--snap);color:#111827;border-color:transparent}
+    .snap small{color:#334155}
+    .discord{background:var(--discord);border-color:transparent}
+    .discord small{color:#e0e7ff}
+    .action{font-size:12px;letter-spacing:.8px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.12)}
+    .snap .action{background:rgba(0,0,0,.12)}
+    .toast{
+      position:fixed;left:50%;bottom:20px;transform:translateX(-50%);
+      background:#0f172a;color:#fff;border:1px solid var(--accent);
+      padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;
+      transition:.2s;
     }
-    .modal.open{display:grid}
-    .sheet{
-      width:100%;max-width:440px;border-radius:22px;
-      padding:18px;border:1px solid var(--line);
-      background:var(--game-bg,linear-gradient(180deg,#0c4a6e,#0b1220));
-      transition:background .25s ease;
-    }
-    .sheet-top{display:flex;justify-content:space-between;align-items:center}
-    .close{
-      width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
-      background:rgba(0,0,0,.35);color:#fff;font-size:18px;cursor:pointer;
-    }
-    .showcase{text-align:center;padding:20px 8px}
-    .showcase .ico{font-size:52px;line-height:1}
-    .games{display:flex;flex-direction:column;gap:8px}
-    .game{
-      display:flex;align-items:center;gap:12px;text-align:left;
-      width:100%;padding:12px 14px;border-radius:14px;
-      border:1px solid var(--line);background:rgba(10,17,30,.82);
-      color:#fff;cursor:pointer;
-    }
-    .game.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+    .toast.show{opacity:1}
   </style>
 </head>
 <body>
   <div class="wrap">
     <section class="hero">
-      <img id="heroImg" src="img4.jpg" alt="Wail" />
+      <img id="heroImg" src="img1.jpeg.jpg" alt="Wail" />
       <div class="hero-top">
         <span class="pill">● Active</span>
         <span class="pill">@hors_vvv</span>
@@ -123,135 +105,71 @@
         <h1>Wail</h1>
         <p class="bio">Born to win.</p>
         <div class="tags">
-          <span class="tag active">Night Mode</span>
-          <button class="tag" type="button" id="openGames">Roster</button>
+          <button class="tag active" type="button" id="modeBtn">Night Mode</button>
+          <button class="tag" type="button" onclick="copyText('Hors_vvv · wa_llll','Discord copied')">Roster</button>
         </div>
       </div>
     </section>
 
     <div class="thumbs" id="thumbs">
-      <button class="thumb" type="button" data-src="img1.jpeg"><img src="img1.jpeg" alt="Photo 1" /></button>
-      <button class="thumb" type="button" data-src="img2.jpeg"><img src="img2.jpeg" alt="Photo 2" /></button>
-      <button class="thumb" type="button" data-src="img3.jpeg"><img src="img3.jpeg" alt="Photo 3" /></button>
-      <button class="thumb active" type="button" data-src="img4.jpg"><img src="img4.jpg" alt="Photo 4" /></button>
+      <button class="thumb active" type="button" data-src="img1.jpeg.jpg"><img src="img1.jpeg.jpg" alt="Photo 1" /></button>
+      <button class="thumb" type="button" data-src="img2.jpeg.jpg"><img src="img2.jpeg.jpg" alt="Photo 2" /></button>
+      <button class="thumb" type="button" data-src="img3.jpeg.jpg"><img src="img3.jpeg.jpg" alt="Photo 3" /></button>
     </div>
 
     <h2>CONNECT</h2>
     <div class="list">
-      <a class="btn snap" href="https://snapchat.com/t/GfgTagwJ" target="_blank" rel="noopener">
-        <div>Snapchat <small>Add me</small></div>
-        <span>ADD</span>
+      <a class="btn snap" href="https://www.snapchat.com/" target="_blank" rel="noopener">
+        <div>Snapchat<small>Add me</small></div>
+        <span class="action">ADD</span>
       </a>
-      <button class="btn discord" type="button" id="copyDiscord" data-user="wa_illl">
-        <div>Discord <small>Hors_vvv • wa_illl</small></div>
-        <span id="discordState">COPY</span>
+      <button class="btn discord" type="button" onclick="copyText('Hors_vvv · wa_llll','Discord copied')">
+        <div style="text-align:left">Discord<small>Hors_vvv · wa_llll</small></div>
+        <span class="action">COPY</span>
       </button>
-      <button class="btn" type="button" id="openGames2">
-        <div>Games <small id="gamesSummary"></small></div>
-        <span>OPEN</span>
-      </button>
-      <a class="btn" href="https://www.instagram.com/hors_vvv?gwpx=MXRuamVqaDRrdXphNg%3D%3D&utm_source=qr" target="_blank" rel="noopener">
-        <div>Instagram <small>@hors_vvv</small></div>
-        <span>FOLLOW</span>
+      <a class="btn" href="#games">
+        <div>Games<small>VALORANT · FORTNITE · MINECRAFT · EFOOTBALL · CS2</small></div>
+        <span class="action">OPEN</span>
+      </a>
+      <a class="btn" href="https://www.instagram.com/hors_vvv/" target="_blank" rel="noopener">
+        <div>Instagram<small>@hors_vvv</small></div>
+        <span class="action">FOLLOW</span>
       </a>
       <a class="btn" href="https://www.tiktok.com/@xx_wa_il_xx" target="_blank" rel="noopener">
-        <div>TikTok <small>@xx_wa_il_xx</small></div>
-        <span>WATCH</span>
+        <div>TikTok<small>@xx_wa_il_xx</small></div>
+        <span class="action">WATCH</span>
       </a>
     </div>
   </div>
 
-  <div class="modal" id="modal" aria-hidden="true">
-    <div class="sheet" id="sheet">
-      <div class="sheet-top">
-        <strong>MY GAMES</strong>
-        <button class="close" id="closeModal" type="button" aria-label="Close">×</button>
-      </div>
-      <div class="showcase">
-        <div class="ico" id="gIcon">🎯</div>
-        <h3 id="gTitle" style="margin:10px 0 4px">VALORANT</h3>
-        <div id="gSub" style="opacity:.85;font-size:14px">Tactical FPS</div>
-      </div>
-      <div class="games" id="gamesList"></div>
-    </div>
-  </div>
+  <div class="toast" id="toast">Copied</div>
 
   <script>
-    const heroImg = document.getElementById("heroImg");
-    document.querySelectorAll(".thumb").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll(".thumb").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
+    const heroImg = document.getElementById('heroImg');
+    const thumbs = document.querySelectorAll('.thumb');
+    thumbs.forEach(btn => {
+      btn.addEventListener('click', () => {
         heroImg.src = btn.dataset.src;
-      };
+        thumbs.forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+      });
     });
 
-    const copyDiscord = document.getElementById("copyDiscord");
-    const discordState = document.getElementById("discordState");
-    copyDiscord.onclick = async () => {
-      const user = copyDiscord.dataset.user;
-      try {
-        await navigator.clipboard.writeText(user);
-      } catch {
-        const tmp = document.createElement("textarea");
-        tmp.value = user;
-        document.body.appendChild(tmp);
-        tmp.select();
-        document.execCommand("copy");
-        tmp.remove();
-      }
-      discordState.textContent = "COPIED";
-      setTimeout(() => { discordState.textContent = "COPY"; }, 1800);
-    };
+    const modeBtn = document.getElementById('modeBtn');
+    modeBtn.addEventListener('click', () => {
+      modeBtn.classList.toggle('active');
+      heroImg.style.filter = modeBtn.classList.contains('active')
+        ? 'brightness(.76) contrast(1.06)'
+        : 'brightness(1) contrast(1)';
+    });
 
-    const GAMES = [
-      { name: "VALORANT", sub: "Tactical FPS", icon: "🎯", bg: "linear-gradient(180deg,#0f766e,#0b1220)" },
-      { name: "FORTNITE", sub: "Battle royale", icon: "⚡", bg: "linear-gradient(180deg,#1d4ed8,#0b1220)" },
-      { name: "MINECRAFT", sub: "Sandbox", icon: "🧱", bg: "linear-gradient(180deg,#15803d,#0b1220)" },
-      { name: "EFOOTBALL", sub: "Football", icon: "⚽", bg: "linear-gradient(180deg,#0369a1,#0b1220)" },
-      { name: "CS2", sub: "FPS", icon: "⌖", bg: "linear-gradient(180deg,#b45309,#0b1220)" }
-    ];
-
-    const modal = document.getElementById("modal");
-    const sheet = document.getElementById("sheet");
-    const list = document.getElementById("gamesList");
-    const gIcon = document.getElementById("gIcon");
-    const gTitle = document.getElementById("gTitle");
-    const gSub = document.getElementById("gSub");
-
-    document.getElementById("gamesSummary").textContent = GAMES.map(g => g.name).join(" • ");
-
-    function renderGames(activeIdx = 0){
-      list.innerHTML = "";
-      GAMES.forEach((g, i) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "game" + (i === activeIdx ? " active" : "");
-        btn.innerHTML = `<span style="font-size:20px">${g.icon}</span><div><strong>${g.name}</strong><div style="font-size:12px;opacity:.75">${g.sub}</div></div>`;
-        btn.onclick = () => selectGame(i);
-        list.appendChild(btn);
-      });
-      selectGame(activeIdx, false);
+    function copyText(text, msg){
+      navigator.clipboard?.writeText(text).catch(()=>{});
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1800);
     }
-
-    function selectGame(i, rerender = true){
-      const g = GAMES[i];
-      gIcon.textContent = g.icon;
-      gTitle.textContent = g.name;
-      gSub.textContent = g.sub;
-      sheet.style.setProperty("--game-bg", g.bg);
-      if (rerender) renderGames(i);
-    }
-
-    function openModal(){ modal.classList.add("open"); modal.setAttribute("aria-hidden", "false"); }
-    function closeModal(){ modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); }
-
-    document.getElementById("openGames").onclick = openModal;
-    document.getElementById("openGames2").onclick = openModal;
-    document.getElementById("closeModal").onclick = closeModal;
-    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
-
-    renderGames(0);
   </script>
 </body>
 </html>
